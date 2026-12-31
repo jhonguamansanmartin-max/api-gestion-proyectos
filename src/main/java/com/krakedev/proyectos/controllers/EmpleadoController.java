@@ -16,6 +16,7 @@ public class EmpleadoController {
     @Autowired
     private EmpleadoService empleadoService;
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/")
     public ResponseEntity<?> save(@RequestBody Empleado empleado) {
         try {
@@ -50,6 +51,7 @@ public class EmpleadoController {
         }
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public ResponseEntity<?> update(@PathVariable int id, @RequestBody Empleado empleado) {
         try {
@@ -59,6 +61,7 @@ public class EmpleadoController {
         }
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<?> delete(@PathVariable int id) {
         try {

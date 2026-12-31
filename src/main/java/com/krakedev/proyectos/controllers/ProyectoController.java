@@ -51,6 +51,7 @@ public class ProyectoController {
         }
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public ResponseEntity<?> update(@PathVariable int id, @RequestBody Proyecto proyecto) {
         try {

@@ -30,8 +30,8 @@ public class AuthController {
         try {
             String username = body.get("username");
             String password = body.get("password");
-            String rol = body.get("rol");
-            Usuario nuevo = usuarioService.registrar(username, password, rol);
+            // El registro público siempre crea usuarios comunes
+            Usuario nuevo = usuarioService.registrar(username, password, "USER");
             return ResponseEntity.ok(Map.of(
                 "id", nuevo.getId(),
                 "username", nuevo.getUsername(),

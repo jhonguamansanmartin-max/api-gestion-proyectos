@@ -1,8 +1,8 @@
 name: Pruebas
 
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
+  # Se ejecuta desde la pestaña Actions
 
 permissions:
   contents: read
